@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<small>Design notebook</small>
+<h1>My <em>projects.</em></h1>
+{% for project in projects %}
+<article>
+    {% if project.image %}
+    <img src="{{ url_for('static', filename=project.image) }}" alt="{{ project.alt }}">
+    {% endif %}
+    <div>
+        <small>0{{ loop.index }} / {{ project.stage }}</small>
+        <h2>{{ project.title }}</h2>
+        <p>{{ project.description }}</p>
+        <p>{{ project.decision }}</p>
+        <strong>{{ project.tools }}</strong>
+    </div>
+</article>
+{% endfor %}
+{% endblock %}

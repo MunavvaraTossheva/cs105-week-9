@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} | Munavvara Tosheva</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+<header>
+    <a class="logo" href="{{ url_for('home') }}" aria-label="Munavvara Tosheva home">mt<span>.</span></a>
+    <nav aria-label="Main">
+        {% for endpoint, label in [('home','Home'), ('about','About'), ('work','Projects'), ('contact','Contact')] %}
+        <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+    </nav>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false">☾</button>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer><span>© 2026 Munavvara Tosheva</span><a href="{{ url_for('contact') }}">Get in touch ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="story">
+    <small>About me</small>
+    <h1>From Python to <em>pixels.</em></h1>
+    <p>I’m Munavvara Tosheva, a software engineering student at Dushanbe Innovation Institute. I started with Python and then learned how to solve some of the same problems in C.</p>
+    <p>Right now I’m curious about a small design question. Can two eyes on a screen make a robot look surprised? Next, I want to learn how to draw expressions on a Raspberry Pi display and change them with Python.</p>
+    <p>Away from my laptop, I enjoy reading and rock climbing.</p>
+    <a class="action" href="{{ url_for('work') }}">Explore my projects →</a>
+</section>
+{% endblock %}

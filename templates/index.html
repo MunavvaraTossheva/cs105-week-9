@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <small>Software engineering student</small>
+        <h1>Hi, I’m<br><em>Munavvara.</em></h1>
+        <p>I study at Dushanbe Innovation Institute and explore how code can bring a tiny robot or a shared space mission to life.</p>
+        <a class="action" href="{{ url_for('work') }}">View my projects <span>→</span></a>
+        <a class="more" href="{{ url_for('about') }}">About me</a>
+    </div>
+    <figure>
+        <img src="{{ url_for('static', filename='rooster.svg') }}" alt="My pocket rooster concept with a rounded shell and two glowing eyes.">
+        <figcaption>Fig. 01 &nbsp; / &nbsp; Pocket rooster</figcaption>
+    </figure>
+</section>
+{% endblock %}
